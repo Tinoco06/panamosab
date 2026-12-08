@@ -183,7 +183,7 @@ export const TURISMO = {
       'Mapa satelital del parque con su límite en línea verde y puntos de colores que señalan los sitios de interés ' +
       'turístico; a la derecha, la leyenda con sus nombres, la rosa de los vientos y una escala de 0 a 6 km.'),
     caption: 'Mapa de ubicación de los sitios de interés turístico. Fuente: informe de Árbol de Misericordia, 2026.',
-    hint: 'Desliza para recorrer el mapa',
+    hint: 'Pulsa el mapa para verlo en grande',
   },
 
   // franja entre los lugares y las actividades (fotografía propia): horizontal en pantallas anchas, vertical en

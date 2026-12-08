@@ -12,7 +12,7 @@ import { url } from '../lib/routes';
  *   2. sitios de interés turístico: una lista editorial numerada; cada sitio aparece al entrar en pantalla (son
  *      ocho). A la izquierda, el nombre en grande y, si el informe la asocia al sitio, su fotografía; a la derecha,
  *      la ubicación, lo que ofrece, quién guía y las coordenadas que da la fuente. Encima, el mapa del informe
- *      (en móvil se desliza en horizontal para que la leyenda siga legible). Sin rutas inventadas;
+ *      (tocarlo lo abre en grande para leer la leyenda). Sin rutas inventadas;
  *   2b. una franja con la cascada a todo el ancho (fotografía propia, sin pie ni ubicación);
  *   3. actividades: las tres que nombra el documento; el aviturismo, con el quetzal y su temporada;
  *   4. antes de visitar: un bloque discreto que remite a Contacto.
@@ -99,25 +99,26 @@ export function TurismoPage() {
         </Reveal>
         {/* mapa del informe, centrado y más contenido que el texto (máx. 860 px), dentro de una caja verde muy tenue
             con un halo difuminado detrás para que se funda con el fondo marfil; la imagen lleva bordes redondeados.
-            En móvil se reduciría hasta no poder leer la leyenda: ahí conserva 680 px de ancho y se desliza en
-            horizontal (como la galería de orquídeas de Biodiversidad); la caja ocupa el ancho de la pantalla */}
+            En móvil se ve completo, a todo el ancho; como la leyenda queda pequeña, tocarlo abre el mapa en grande
+            (la imagen de 1392 px, que el navegador deja ampliar) */}
         <Reveal as="figure" threshold={0.1} className="relative isolate m-0 mx-auto mt-[clamp(32px,5vh,56px)] max-w-[860px]">
           <div aria-hidden="true" className="pointer-events-none absolute -inset-[clamp(12px,3vw,40px)] -z-1 rounded-[48px] bg-[radial-gradient(closest-side,rgb(24_58_50/0.14),rgb(93_125_71/0.08)_60%,transparent)] blur-2xl" />
-          <div className="rounded-[clamp(16px,2vw,24px)] border border-rule bg-[linear-gradient(160deg,rgb(227_233_218/0.75),rgb(241_240_232/0.55))] p-[clamp(10px,1.4vw,18px)] shadow-[0_24px_60px_-28px_rgb(12_30_27/0.35)] max-md:-mx-[calc(var(--spacing-gutter)/2)] max-md:p-2">
-            <div
-              tabIndex={0}
-              role="group"
-              aria-label={T.map.caption}
-              className="focus-ring max-md:overflow-x-auto max-md:overscroll-x-contain max-md:rounded-[12px]"
+          <div className="rounded-[clamp(12px,2vw,24px)] border border-rule bg-[linear-gradient(160deg,rgb(227_233_218/0.75),rgb(241_240_232/0.55))] p-[clamp(6px,1.4vw,18px)] shadow-[0_24px_60px_-28px_rgb(12_30_27/0.35)] max-md:-mx-[calc(var(--spacing-gutter)/2)]">
+            <a
+              href={T.map.photo.src}
+              target="_blank"
+              rel="noopener"
+              aria-label={`${T.map.caption} Abrir el mapa en grande (pestaña nueva).`}
+              className="focus-ring block rounded-[clamp(8px,1.4vw,16px)]"
             >
-              <Frame className="aspect-[1392/987] w-full rounded-[clamp(10px,1.4vw,16px)] max-md:w-[680px] max-md:rounded-[12px]">
-                <Img photo={T.map.photo} sizes="(max-width: 767px) 680px, 860px" />
+              <Frame className="aspect-[1392/987] w-full rounded-[clamp(8px,1.4vw,16px)]">
+                <Img photo={T.map.photo} sizes="(max-width: 900px) 100vw, 860px" />
               </Frame>
-            </div>
+            </a>
           </div>
           <figcaption style={delay(0.2)} className="reveal-fade mt-4 flex flex-wrap justify-between gap-x-8 gap-y-1 text-[14px] leading-[1.5] text-ink-dim">
             <span>{T.map.caption}</span>
-            <span aria-hidden="true" className="md:hidden">{T.map.hint} →</span>
+            <span aria-hidden="true">{T.map.hint} ↗</span>
           </figcaption>
         </Reveal>
         <ol className="m-0 mt-[clamp(40px,6vh,72px)] list-none p-0">
