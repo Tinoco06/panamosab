@@ -12,8 +12,10 @@
    nombre y su logotipo en la franja de firmantes. */
 import asideCampo720 from '../assets/comanejo/aside-campo-720.webp';
 import asideCampo1280 from '../assets/comanejo/aside-campo-1280.webp';
-import asideBosque560 from '../assets/comanejo/aside-bosque-560.webp';
-import asideBosque934 from '../assets/comanejo/aside-bosque-934.webp';
+// colibrí: fotografía de Mayron M. Mejía, entregada por el equipo (diciembre de 2026); se recortó el rótulo del crédito,
+// que se muestra como pie de foto
+import asideColibri560 from '../assets/comanejo/aside-colibri-560.webp';
+import asideColibri1063 from '../assets/comanejo/aside-colibri-1063.webp';
 import arbolCampo720 from '../assets/comanejo/arbol-campo-720.webp';
 import arbolCampo1280 from '../assets/comanejo/arbol-campo-1280.webp';
 import arbolVivero560 from '../assets/comanejo/arbol-vivero-560.jpg';
@@ -209,8 +211,9 @@ export const PROFILES: OrgProfile[] = [
     photos: {                                                                                              // [ASIDE] 5
       main: photo(asideCampo1280, asideCampo720, 1280, 720, 1280, 576,
         'Técnicos de ASIDE reunidos con jóvenes y familias de una comunidad en un claro rodeado de bosque.'),
-      detail: photo(asideBosque934, asideBosque560, 934, 560, 934, 700,
-        'Ave posada en una rama cubierta de musgo y plantas epífitas.'),
+      detail: photo(asideColibri1063, asideColibri560, 1063, 560, 1063, 751,
+        'Colibrí de plumaje verde, garganta turquesa y pico rojizo posado en una rama delgada, con follaje verde detrás.',
+        { focus: '45% 40%', credit: 'Foto: Mayron M. Mejía' }),
     },
   },
   {

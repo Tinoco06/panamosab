@@ -3,7 +3,8 @@
 Sitio institucional con un hero inmersivo sobre el relieve real del macizo y una transición por scroll
 hacia «El Parque» y «El Territorio».
 
-**Stack:** React 19 · TypeScript 5.9 · Vite 8 · Tailwind CSS 4 · Three.js r128 · GSAP 3.12 (ScrollTrigger)
+**Stack:** React 19 · TypeScript 5.9 · Vite 8 · Tailwind CSS 4 · Three.js r128 · GSAP 3.12 (ScrollTrigger) ·
+Phosphor Icons 2.1 (`@phosphor-icons/react`: solo se empaquetan los íconos importados)
 
 ## Uso
 
@@ -59,7 +60,7 @@ src/
   main.tsx                 monta <App> en StrictMode
   app/App.tsx              composición de la página; crea y destruye el motor 3D (un useEffect)
   app/pageRefs.ts          elementos del DOM que el motor mide
-  sections/                HeroSection · ParkSection · TerritorySection · ZonesSection · WaterSection · ComanejoSection · ExploreSection
+  sections/                HeroSection · ParkSection · TerritorySection · ZonesSection · WaterSection · ComanejoSection
   components/              Header · Navigation · HeroTitle · ScrollIndicator · Eyebrow · Loader · Reveal · RiseLines
   components/ui.ts         sistema visual de las páginas interiores (retícula, etiquetas, escalas)
   components/media/        Photo: imagen con encuadre y marco que se abre al entrar en pantalla
@@ -67,10 +68,13 @@ src/
   content/comanejo.ts      textos de «Comanejo» con su fuente; para sumar una organización, añadir su
                            perfil a PROFILES y su id en SIGNATORIES (sin perfil, solo aparece por su nombre y logotipo)
   assets/comanejo/         fotografías de ASIDE (de recursos/) y de Árbol de Misericordia (de su sitio
-                           institucional), optimizadas
-  assets/logos/official/   logotipos oficiales del ICF y CODEMUSSBA, descargados de sus sitios (perfiles)
-  assets/biodiversidad/    fotografías extraídas del Plan de Manejo 2026–2038 (portada y contraportada)
-  assets/turismo/          fotografía del mar de nubes del mismo documento (p. 2)
+                           institucional), en WebP (las dos del vivero, en JPG: WebP no las aligeraba)
+  assets/logos/official/   logotipo oficial del ICF a color (entregado por el equipo)
+  assets/logos/trim/       logotipos recortados al trazo (franjas de firmantes, perfiles, Contacto)
+  assets/biblioteca/       fotografías propias del equipo, en WebP y en varios anchos (docs/IMAGE_LIBRARY.md)
+  assets/biodiversidad/    quetzal y epífitas, extraídas del Plan de Manejo 2026–2038 (portada y contraportada)
+  assets/water/            sendero en el bosque (propia): recorte horizontal para escritorio y vertical para móvil
+  assets/turismo/          video del bosque nublado (propio) y fotografía del mar de nubes del Plan (p. 2)
   lib/                     máscara de niebla del título · scroll suave a una sección
   three/
     engine.ts              motor imperativo: capas WebGL, cámara, scroll, niebla, antialiasing de
@@ -114,14 +118,15 @@ por vértice · máscara del título a 256×80 · un solo bucle y una sola fuent
 - `src/components/react-bits/CircularCarousel.*`: componente de [React Bits](https://reactbits.dev)
   (registro `@react-bits/CircularCarousel-JS-CSS`), copiado como haría `npx shadcn add`; solo se añadieron
   las props `ariaLabel` y `ofText`.
-- `src/assets/logos/*.webp` (carrusel de la portada; fondo transparente) y `logos/trim/*.webp` (los mismos,
-  recortados al trazo, para la página de comanejo): ASIDE, de su presentación 2026; CASM, de casm.hn;
-  CODEMUSSBA, de codemussba.org; Árbol de Misericordia, archivo oficial facilitado por el equipo; ICF,
-  recortado del convenio escaneado (provisional: sustituir por el archivo oficial).
+- `src/assets/logos/trim/*.webp` (recortados al trazo, fondo transparente): ASIDE, de su presentación 2026;
+  CASM, de casm.hn; CODEMUSSBA, de codemussba.org; Árbol de Misericordia, archivo oficial facilitado por el
+  equipo. ICF: `logos/official/icf-gobierno-color-800.webp`, versión oficial a color entregada por el equipo.
+- Fotografías: no llevan pie ni crédito en el sitio, y las páginas no publican bloque de fuentes (decisión del
+  equipo). La procedencia de cada imagen y de cada texto queda anotada en los comentarios de `src/content/*.ts`.
 
 ## Créditos
 
 Relieve: AWS Terrain Tiles (Mapzen/Tilezen, datos abiertos). Imagen aérea: Esri World Imagery (Esri,
 Maxar, Earthstar Geographics) — revisar la licencia antes de publicar en producción. Fuentes: Instrument
 Sans y Manrope (Google Fonts, SIL Open Font License). Three.js (MIT), React (MIT), Tailwind CSS (MIT),
-GSAP (licencia estándar de GreenSock).
+Phosphor Icons (MIT), GSAP (licencia estándar de GreenSock).

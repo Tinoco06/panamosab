@@ -250,6 +250,7 @@ function PhotoProfile({ org, index, flip }: { org: Profile; index: string; flip:
           <Frame className="aspect-[4/5] max-nav:aspect-[5/2] max-md:aspect-[4/3]">
             <Img photo={photos.detail} sizes="(max-width: 1100px) 100vw, 30vw" />
           </Frame>
+          {photos.detail.credit && <figcaption className="mt-2 text-[13px] leading-[1.4] text-ink-dim">{photos.detail.credit}</figcaption>}
         </figure>
       </Reveal>
 

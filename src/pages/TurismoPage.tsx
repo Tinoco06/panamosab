@@ -3,18 +3,67 @@ import { ArtImg, BgVideo, Frame, Img } from '../components/media/Photo';
 import { Reveal } from '../components/Reveal';
 import { RiseLines } from '../components/RiseLines';
 import { delay, display, grid, label, section, sectionTitle } from '../components/ui';
-import { TURISMO } from '../content/turismo';
+import { TURISMO, type Place } from '../content/turismo';
 import { url } from '../lib/routes';
 
 /*
  * Turismo: una página corta y visual.
  *   1. portada: el video del bosque nublado a todo el ancho, con el titular encima; debajo, la entradilla;
- *   2. puntos de interés: una lista editorial numerada (nombre en grande y el de sus cabañas), sin mapa
- *      ni rutas inventadas;
+ *   2. sitios de interés turístico: una lista editorial numerada; cada sitio aparece al entrar en pantalla (son
+ *      ocho). A la izquierda, el nombre en grande y, si el informe la asocia al sitio, su fotografía; a la derecha,
+ *      la ubicación, lo que ofrece, quién guía y las coordenadas que da la fuente. Encima, el mapa del informe
+ *      (en móvil se desliza en horizontal para que la leyenda siga legible). Sin rutas inventadas;
  *   2b. una franja con la cascada a todo el ancho (fotografía propia, sin pie ni ubicación);
  *   3. actividades: las tres que nombra el documento; el aviturismo, con el quetzal y su temporada;
  *   4. antes de visitar: un bloque discreto que remite a Contacto.
  */
+/** Coordenadas en grados decimales, con el hemisferio en letra (O = oeste), como se leen en un GPS. */
+const coord = ({ lat, lon }: NonNullable<Place['coords']>) =>
+  `${Math.abs(lat).toFixed(6)}° ${lat < 0 ? 'S' : 'N'} · ${Math.abs(lon).toFixed(6)}° ${lon < 0 ? 'O' : 'E'}`;
+
+/** Un sitio de la lista: número, nombre (y fotografía) a la izquierda; sus datos a la derecha. Solo se dibuja lo que trae. */
+function PlaceItem({ p, n }: { p: Place; n: number }) {
+  return (
+    <Reveal as="li" threshold={0.12} className={`${grid} items-start gap-y-5 border-t border-rule py-[clamp(28px,4.6vh,48px)] last:border-b`}>
+      <span aria-hidden="true" style={delay(0)} className={`${display} reveal-fade col-span-1 pt-[0.6em] text-[15px] text-gold max-md:hidden`}>{String(n).padStart(2, '0')}</span>
+      <div className="col-span-5 max-md:col-span-1">
+        <h3 style={delay(0.05)} className={`${display} reveal-fade m-0 text-[length:clamp(32px,3.4vw,58px)] leading-[0.98] tracking-[-0.035em] text-forest`}>{p.name}</h3>
+        {p.alias && <p style={delay(0.1)} className="reveal-fade mt-3 mb-0 text-[length:clamp(17px,1.3vw,20px)] leading-[1.4] text-ink-dim">{p.alias}</p>}
+        {p.photo && (
+          // fotografías pequeñas en origen (tomadas del informe): un marco común de 3:2, sin ampliarlas más allá de 440 px
+          <figure className="m-0 mt-7 max-w-[440px]">
+            <Frame className="aspect-[3/2] w-full"><Img photo={p.photo} sizes="(max-width: 820px) 100vw, 440px" /></Frame>
+          </figure>
+        )}
+      </div>
+      {/* los sitios que solo figuran en el mapa no traen datos: sin columna vacía (en móvil dejaría un hueco) */}
+      {(p.where || p.kind || p.offer || p.guides || p.note || p.coords) && <div style={delay(0.12)} className="reveal-fade col-span-6 max-md:col-span-1">
+        {p.where && <p className="m-0 text-[15px] leading-[1.5] text-ink-dim">{p.where}</p>}
+        {p.kind && <p className={`${label} mt-4 mb-0 text-moss`}>{p.kind}</p>}
+        {p.offer && (
+          <ul aria-label="Actividades y servicios" className="m-0 mt-3 flex list-none flex-wrap gap-x-3 gap-y-1 p-0 text-[length:clamp(19px,1.6vw,24px)] font-medium leading-[1.35] text-forest">
+            {/* el separador va detrás de cada elemento: si la lista salta de línea, ninguna empieza por un punto */}
+            {p.offer.map((o, j, all) => (
+              <li key={o} className="m-0">
+                {o}
+                {j < all.length - 1 && <span aria-hidden="true" className="ml-3 text-gold">·</span>}
+              </li>
+            ))}
+          </ul>
+        )}
+        {p.guides && <p className="mt-4 mb-0 text-[16px] leading-[1.6] text-ink">{p.guides}</p>}
+        {p.note && <p className="mt-4 mb-0 max-w-[52ch] text-[16px] leading-[1.6] text-ink">{p.note}</p>}
+        {p.coords && (
+          <p className="mt-5 mb-0 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className={`${label} text-ink-dim`}>Coordenadas</span>
+            <span className="text-[15px] tabular-nums text-ink-dim">{coord(p.coords)}</span>
+          </p>
+        )}
+      </div>}
+    </Reveal>
+  );
+}
+
 export function TurismoPage() {
   const T = TURISMO;
   return (
@@ -42,27 +91,42 @@ export function TurismoPage() {
         <p style={delay(0.1)} className="reveal-fade col-span-6 m-0 text-[length:clamp(19px,1.5vw,23px)] leading-[1.55] text-ink max-md:col-span-1">{T.lead}</p>
       </Reveal>
 
-      {/* 2 · puntos de interés */}
-      <Reveal as="section" aria-labelledby="lugares-title" className={section}>
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+      {/* 2 · sitios de interés turístico */}
+      <section aria-labelledby="lugares-title" className={section}>
+        <Reveal className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
           <h2 id="lugares-title" style={delay(0)} className={`${sectionTitle} reveal-fade m-0 text-forest`}>{T.placesTitle}</h2>
           <p style={delay(0.08)} className={`${label} reveal-fade m-0 text-ink-dim`}>{T.placesLabel}</p>
-        </div>
-        <ol className="m-0 mt-[clamp(32px,5vh,56px)] list-none p-0">
-          {T.places.map((p, i) => (
-            <li key={p.name} style={delay(0.15 + i * 0.1)} className={`reveal-fade ${grid} items-baseline gap-y-3 border-t border-rule py-[clamp(24px,4vh,40px)] last:border-b`}>
-              <span aria-hidden="true" className={`${display} col-span-1 text-[15px] text-gold max-md:hidden`}>{String(i + 1).padStart(2, '0')}</span>
-              <h3 className={`${display} col-span-5 m-0 text-[length:clamp(40px,4.8vw,84px)] leading-[0.95] tracking-[-0.04em] text-forest max-md:col-span-1`}>{p.name}</h3>
-              <div className="col-span-6 max-md:col-span-1">
-                {p.where && <p className="m-0 mb-3 text-[15px] leading-[1.5] text-ink-dim">{p.where}</p>}
-                <p className="m-0 text-[length:clamp(19px,1.6vw,24px)] font-medium leading-[1.3] text-forest">{p.lodging}</p>
-                {p.note && <p className="mt-4 mb-0 max-w-[52ch] text-[16px] leading-[1.6] text-ink">{p.note}</p>}
-              </div>
-            </li>
-          ))}
+        </Reveal>
+        {/* mapa del informe, centrado y más contenido que el texto (máx. 860 px), dentro de una caja verde muy tenue
+            con un halo difuminado detrás para que se funda con el fondo marfil; la imagen lleva bordes redondeados.
+            En móvil se reduciría hasta no poder leer la leyenda: ahí conserva 680 px de ancho y se desliza en
+            horizontal (como la galería de orquídeas de Biodiversidad); la caja ocupa el ancho de la pantalla */}
+        <Reveal as="figure" threshold={0.1} className="relative isolate m-0 mx-auto mt-[clamp(32px,5vh,56px)] max-w-[860px]">
+          <div aria-hidden="true" className="pointer-events-none absolute -inset-[clamp(12px,3vw,40px)] -z-1 rounded-[48px] bg-[radial-gradient(closest-side,rgb(24_58_50/0.14),rgb(93_125_71/0.08)_60%,transparent)] blur-2xl" />
+          <div className="rounded-[clamp(16px,2vw,24px)] border border-rule bg-[linear-gradient(160deg,rgb(227_233_218/0.75),rgb(241_240_232/0.55))] p-[clamp(10px,1.4vw,18px)] shadow-[0_24px_60px_-28px_rgb(12_30_27/0.35)] max-md:-mx-[calc(var(--spacing-gutter)/2)] max-md:p-2">
+            <div
+              tabIndex={0}
+              role="group"
+              aria-label={T.map.caption}
+              className="focus-ring max-md:overflow-x-auto max-md:overscroll-x-contain max-md:rounded-[12px]"
+            >
+              <Frame className="aspect-[1392/987] w-full rounded-[clamp(10px,1.4vw,16px)] max-md:w-[680px] max-md:rounded-[12px]">
+                <Img photo={T.map.photo} sizes="(max-width: 767px) 680px, 860px" />
+              </Frame>
+            </div>
+          </div>
+          <figcaption style={delay(0.2)} className="reveal-fade mt-4 flex flex-wrap justify-between gap-x-8 gap-y-1 text-[14px] leading-[1.5] text-ink-dim">
+            <span>{T.map.caption}</span>
+            <span aria-hidden="true" className="md:hidden">{T.map.hint} →</span>
+          </figcaption>
+        </Reveal>
+        <ol className="m-0 mt-[clamp(40px,6vh,72px)] list-none p-0">
+          {T.places.map((p, i) => <PlaceItem key={p.name} p={p} n={i + 1} />)}
         </ol>
-        <p style={delay(0.5)} className="reveal-fade mt-6 mb-0 max-w-[80ch] text-[15px] leading-[1.6] text-ink-dim">{T.placesNote}</p>
-      </Reveal>
+        <Reveal>
+          <p className="reveal-fade mt-6 mb-0 max-w-[80ch] text-[15px] leading-[1.6] text-ink-dim">{T.placesNote}</p>
+        </Reveal>
+      </section>
 
       {/* 2b · el bosque: la cascada a todo el ancho (horizontal en pantallas anchas, vertical en móvil) */}
       <Reveal as="figure" threshold={0.15} className={`${section} -mx-gutter mb-0`}>
