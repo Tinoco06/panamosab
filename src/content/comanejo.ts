@@ -329,7 +329,9 @@ export const PROFILES: OrgProfile[] = [
       'Organización sin fines de lucro dedicada al desarrollo sostenible y a la mejora de la calidad de vida en la ' +
       'región del Lago de Yojoa. Su finalidad es promover el desarrollo humano como modelo de participación ' +
       'popular, dotando a la población de herramientas para adquirir nuevos conocimientos y habilidades.',
-    website: { href: 'https://arboldemisericordia.org', label: 'arboldemisericordia.org' },               // [OADM]
+    // [OADM] su certificado HTTPS no es válido (diciembre de 2026): el enlace con https:// mostraba un error de
+    // seguridad. Se enlaza por http://, que sí carga; volver a https:// cuando la organización renueve el certificado
+    website: { href: 'http://arboldemisericordia.org/', label: 'arboldemisericordia.org' },
     figure: {                                                                                              // [OADM] cifras, abril de 2026
       value: '500,000+',
       label: 'árboles sembrados desde 2013, según los datos de la organización (abril de 2026)',
