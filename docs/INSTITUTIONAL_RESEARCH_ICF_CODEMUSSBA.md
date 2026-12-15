@@ -110,7 +110,7 @@ Además, entre las responsabilidades conjuntas, el ICF **preside el Comité Téc
 - **Líneas de trabajo:** cinco, tomadas de las secciones del sitio. Áreas de conservación que coordina: cinco.
 - **Cifra:** 93 áreas protegidas del SINAPH (75 declaradas y 18 propuestas), «según el ICF».
 - **Su papel en PANAMOSAB:** las 11 responsabilidades del convenio, sintetizadas sin cambiar su sentido.
-- **Logotipo:** `ICF-OFICIAL-CORTO-1-LOGO-ROJO-ICF-01.png` (1080×1080 px, biblioteca de medios de icf.gob.hn), recortado al trazo en `src/assets/logos/official/icf.webp`. Es la versión para fondo oscuro (texto blanco), así que se muestra sobre una placa verde bosque, sin recolorear.
+- **Logotipo:** desde el 9 de noviembre de 2026 se usa la versión oficial a color «Gobierno de la República de Honduras · Instituto Nacional de Conservación Forestal», entregada por el equipo, en `src/assets/logos/official/icf-gobierno-color-800.webp` (fondo transparente, sin placa). Sustituye a la versión para fondo oscuro de la biblioteca de medios de icf.gob.hn (`ICF-OFICIAL-CORTO-1-LOGO-ROJO-ICF-01.png`), que se mostraba sobre una placa verde.
 
 ---
 
@@ -190,12 +190,12 @@ Además, entre las responsabilidades conjuntas, el ICF **preside el Comité Téc
 - **Líneas de trabajo:** las cinco de la tabla 2.4.
 - **Municipios:** los ocho, con los tres que comprende el parque marcados «PANAMOSAB» y una nota sobre Gualala.
 - **Su papel en PANAMOSAB:** las 11 responsabilidades del convenio, sintetizadas sin cambiar su sentido.
-- **Logotipo:** `Logo-mantenimiento-CMA.png` (500×500 px, sitio oficial), recortado al trazo en `src/assets/logos/official/codemussba.webp`. Es la versión completa, con el nombre de la mancomunidad, a color y con fondo transparente.
+- **Logotipo:** `Logo-mantenimiento-CMA.png` (500×500 px, sitio oficial), Se usó recortado al trazo hasta el 9 de noviembre de 2026. Desde entonces, el perfil muestra la versión horizontal de la franja de firmantes (`src/assets/logos/trim/codemussba.webp`): a la altura común de los logotipos de los perfiles, el subtítulo de la versión completa no se leía.
 
 ---
 
 ## 3. Pendiente de confirmación por el equipo de PANAMOSAB
 
-1. **Logotipo del ICF para fondo claro.** La biblioteca de medios del ICF solo publica versiones en blanco o blanco y dorado. Se usa la oficial sobre una placa verde. Si el equipo dispone de la versión a color, se puede sustituir en `src/assets/logos/official/icf.webp` y quitar `onDark` en `src/content/comanejo.ts`.
+1. ~~**Logotipo del ICF para fondo claro.**~~ Resuelto el 9 de noviembre de 2026: el equipo entregó la versión a color (ver «Logotipo» arriba).
 2. **Logotipo del ICF en la franja de firmantes.** Sigue siendo el recorte del convenio escaneado: las versiones oficiales en blanco no se ven sobre el fondo marfil.
 3. **Fotografías.** No se encontraron fotografías de actividades del ICF ni de CODEMUSSBA en PANAMOSAB con procedencia clara. Los perfiles usan la composición sin fotografías.

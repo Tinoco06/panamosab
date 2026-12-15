@@ -86,8 +86,10 @@ src/
     noise.ts · math.ts
   styles/index.css         Tailwind: tokens de diseño (@theme), base y la utilidad focus-ring
 tools/                     generación de los datos del terreno (Python)
-legacy/                    versión anterior (HTML + JS), solo como respaldo: no forma parte del build
 ```
+
+La versión anterior del prototipo (HTML + JS) se movió fuera del proyecto, como respaldo local, a
+`Documents\panamosab-legacy`. No forma parte del build.
 
 ## Cómo se integra Three.js con React
 
